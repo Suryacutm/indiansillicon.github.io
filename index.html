@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Silicon - Resources for Semiconductor Enthusiasts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .section {
+            transition: opacity 0.5s ease-in-out;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .bookmark-btn.bookmarked {
+            color: #ffc107; /* A vibrant yellow */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="bg-gray-800 shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="flex items-center justify-between w-full md:w-auto">
+                <a href="#" class="text-3xl font-extrabold text-blue-500 tracking-tight">Indian Silicon</a>
+                <button id="menu-toggle" class="md:hidden text-gray-400 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+            <nav id="nav-menu" class="hidden md:flex flex-col md:flex-row md:items-center mt-4 md:mt-0 space-y-4 md:space-y-0 md:space-x-8 text-gray-400 font-medium text-lg w-full md:w-auto">
+                <a href="#" class="hover:text-blue-500 transition-colors duration-200" onclick="showSection('home')">Home</a>
+                <a href="#" class="hover:text-blue-500 transition-colors duration-200" onclick="showSection('courses')">Courses</a>
+                <a href="#" class="hover:text-blue-500 transition-colors duration-200" onclick="showSection('tools')">Tools</a>
+                <a href="#" class="hover:text-blue-500 transition-colors duration-200" onclick="showSection('concepts')">Concepts</a>
+                <a href="#" class="hover:text-blue-500 transition-colors duration-200" onclick="showSection('about')">About</a>
+                <a href="#" id="auth-link-login" class="hover:text-blue-500 transition-colors duration-200" onclick="showSection('login')">Login</a>
+                <a href="#" id="auth-link-register" class="hover:text-blue-500 transition-colors duration-200" onclick="showSection('register')">Register</a>
+                <a href="#" id="auth-link-profile" class="hidden hover:text-blue-500 transition-colors duration-200" onclick="showSection('profile')">Profile</a>
+                <button id="auth-link-logout" class="hidden text-gray-400 hover:text-red-500 transition-colors duration-200 font-medium text-lg">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-12 flex-grow">
+        <!-- Search Bar -->
+        <div class="mb-12">
+            <div class="relative max-w-3xl mx-auto">
+                <input type="text" id="search-input" placeholder="Search courses, tools, or concepts..." class="w-full pl-12 pr-6 py-4 rounded-full bg-gray-800 border-2 border-gray-700 focus:outline-none focus:ring-4 focus:ring-blue-500/50 shadow-lg text-gray-200 transition-all duration-300 placeholder-gray-500">
+                <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </span>
+            </div>
+        </div>
+
+        <!-- Dynamic Content Sections -->
+        <div id="content-container">
+
+            <!-- Home / Dashboard Section -->
+            <section id="home-section" class="section">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 text-center">Your Hub for Semiconductor Knowledge</h1>
+                <p class="text-center text-gray-400 max-w-4xl mx-auto mb-16 text-lg md:text-xl leading-relaxed">Explore curated courses, essential tools, and detailed concepts to accelerate your journey in the semiconductor industry.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700">
+                        <div class="flex items-center mb-6">
+                            <span class="p-4 bg-blue-600 text-white rounded-full mr-5">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.484 9.493 5 8 5a6 6 0 000 12c.94 0 1.843-.243 2.744-.693m0 0C11.385 18.07 12.001 19 12.001 19s-.719-1.921-2.96-7.398m2.96-5.467c1.168.48 2.299 1.157 3.313 1.954l-2.427 4.208-1.077 1.868-2.585-4.479m0 0c-.895 1.708-1.5 3.593-1.5 5.593a8.975 8.975 0 0011.649 7.042M12.001 19s-.725 1.921-2.96 7.398"></path></svg>
+                            </span>
+                            <h2 class="text-2xl font-bold text-white">Free Courses</h2>
+                        </div>
+                        <p class="text-gray-400 leading-relaxed mb-6">Discover and bookmark high-quality, free online courses from top universities and platforms.</p>
+                        <a href="#" class="inline-flex items-center text-blue-500 hover:text-blue-400 font-semibold text-lg transition-colors duration-200" onclick="showSection('courses')">Explore Courses &rarr;</a>
+                    </div>
+                    <div class="card bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700">
+                        <div class="flex items-center mb-6">
+                            <span class="p-4 bg-green-600 text-white rounded-full mr-5">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </span>
+                            <h2 class="text-2xl font-bold text-white">Tools & Webpages</h2>
+                        </div>
+                        <p class="text-gray-400 leading-relaxed mb-6">Find links to essential design tools, simulators, and learning platforms used in the industry.</p>
+                        <a href="#" class="inline-flex items-center text-green-500 hover:text-green-400 font-semibold text-lg transition-colors duration-200" onclick="showSection('tools')">Discover Tools &rarr;</a>
+                    </div>
+                    <div class="card bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700">
+                        <div class="flex items-center mb-6">
+                            <span class="p-4 bg-red-600 text-white rounded-full mr-5">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.484 9.493 5 8 5a6 6 0 000 12c.94 0 1.843-.243 2.744-.693m0 0C11.385 18.07 12.001 19 12.001 19s-.719-1.921-2.96-7.398m2.96-5.467c1.168.48 2.299 1.157 3.313 1.954l-2.427 4.208-1.077 1.868-2.585-4.479m0 0c-.895 1.708-1.5 3.593-1.5 5.593a8.975 8.975 0 0011.649 7.042M12.001 19s-.725 1.921-2.96 7.398"></path></svg>
+                            </span>
+                            <h2 class="text-2xl font-bold text-white">Concepts</h2>
+                        </div>
+                        <p class="text-gray-400 leading-relaxed mb-6">Deep dive into detailed articles on fundamental and advanced semiconductor concepts.</p>
+                        <a href="#" class="inline-flex items-center text-red-500 hover:text-red-400 font-semibold text-lg transition-colors duration-200" onclick="showSection('concepts')">Read Articles &rarr;</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Free Courses Section -->
+            <section id="courses-section" class="section hidden opacity-0">
+                <h1 class="text-4xl font-bold text-white mb-8">Free Courses</h1>
+                <div id="courses-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </section>
+
+            <!-- Tools & Webpages Section -->
+            <section id="tools-section" class="section hidden opacity-0">
+                <h1 class="text-4xl font-bold text-white mb-8">Tools & Webpages</h1>
+                <div id="tools-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </section>
+
+            <!-- Concepts Section -->
+            <section id="concepts-section" class="section hidden opacity-0">
+                <h1 class="text-4xl font-bold text-white mb-8">Concepts</h1>
+                <div id="concepts-list" class="space-y-8"></div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about-section" class="section hidden opacity-0">
+                <h1 class="text-4xl font-bold text-white mb-8">About Indian Silicon</h1>
+                <div class="bg-gray-800 p-10 rounded-2xl shadow-lg border border-gray-700">
+                    <p class="text-gray-400 leading-relaxed text-lg mb-6">
+                        Indian Silicon is a community-driven knowledge hub dedicated to the semiconductor industry. Our mission is to provide a curated, easily accessible platform for students, professionals, and enthusiasts to learn, grow, and connect. We believe that by democratizing access to high-quality resources, we can help foster the next generation of innovators in this critical field.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed text-lg mb-6">
+                        This website provides free courses from top universities, links to essential design and simulation tools, and detailed articles on fundamental and advanced concepts. We aim to be your one-stop resource for everything related to VLSI design, digital circuits, fabrication, and more.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed text-lg">
+                        Join our community and help us build a stronger, more knowledgeable ecosystem.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Login Section -->
+            <section id="login-section" class="section hidden opacity-0">
+                <div class="max-w-md mx-auto bg-gray-800 p-8 md:p-10 rounded-2xl shadow-lg border border-gray-700">
+                    <h2 class="text-4xl font-bold text-white mb-8 text-center">Login</h2>
+                    <form id="login-form" class="space-y-6">
+                        <div>
+                            <label for="login-email" class="block text-gray-400 text-lg font-medium mb-2">Email address</label>
+                            <input type="email" id="login-email" required class="w-full px-4 py-3 rounded-xl bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200">
+                        </div>
+                        <div>
+                            <label for="login-password" class="block text-gray-400 text-lg font-medium mb-2">Password</label>
+                            <input type="password" id="login-password" required class="w-full px-4 py-3 rounded-xl bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200">
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white text-lg font-bold py-3 rounded-xl hover:bg-blue-700 transition-colors duration-200 shadow-md">Login</button>
+                        <p id="login-message" class="text-center text-red-400 font-medium"></p>
+                    </form>
+                    <p class="text-center text-gray-400 mt-6">
+                        Don't have an account? <a href="#" onclick="showSection('register')" class="text-blue-500 hover:underline">Register here</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Register Section -->
+            <section id="register-section" class="section hidden opacity-0">
+                <div class="max-w-md mx-auto bg-gray-800 p-8 md:p-10 rounded-2xl shadow-lg border border-gray-700">
+                    <h2 class="text-4xl font-bold text-white mb-8 text-center">Register</h2>
+                    <form id="register-form" class="space-y-6">
+                        <div>
+                            <label for="register-email" class="block text-gray-400 text-lg font-medium mb-2">Email address</label>
+                            <input type="email" id="register-email" required class="w-full px-4 py-3 rounded-xl bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200">
+                        </div>
+                        <div>
+                            <label for="register-password" class="block text-gray-400 text-lg font-medium mb-2">Password</label>
+                            <input type="password" id="register-password" required class="w-full px-4 py-3 rounded-xl bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200">
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 text-white text-lg font-bold py-3 rounded-xl hover:bg-green-700 transition-colors duration-200 shadow-md">Register</button>
+                        <p id="register-message" class="text-center text-green-400 font-medium"></p>
+                    </form>
+                    <p class="text-center text-gray-400 mt-6">
+                        Already have an account? <a href="#" onclick="showSection('login')" class="text-blue-500 hover:underline">Login here</a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- User Profile Section -->
+            <section id="profile-section" class="section hidden opacity-0">
+                <div class="max-w-xl mx-auto bg-gray-800 p-8 md:p-10 rounded-2xl shadow-lg border border-gray-700">
+                    <h2 class="text-4xl font-bold text-white mb-6">User Profile</h2>
+                    <p id="profile-email" class="text-gray-400 text-xl mb-8"></p>
+                    <h3 class="text-2xl font-semibold text-white mb-4">Your Bookmarks</h3>
+                    <div id="bookmarks-list" class="space-y-6">
+                        <p class="text-gray-500">You have no bookmarks yet. Browse the site and save some resources!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Results Section -->
+            <section id="results-section" class="section hidden opacity-0">
+                <h1 class="text-4xl font-bold text-white mb-8">Search Results</h1>
+                <div id="results-list" class="space-y-8"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 shadow-inner mt-12 py-6">
+        <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+            &copy; 2024 Indian Silicon. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Simulated Backend Data
+            const data = {
+                courses: [
+                    { id: 'c-1', type: 'course', title: 'Introduction to VLSI Design', provider: 'NPTEL', link: 'https://nptel.ac.in/', description: 'Comprehensive course on the fundamentals of VLSI design and digital circuits.' },
+                    { id: 'c-2', type: 'course', title: 'CMOS Analog Circuit Design', provider: 'Coursera', link: 'https://www.coursera.org/', description: 'Covers the design of analog circuits using CMOS technology.' },
+                    { id: 'c-3', type: 'course', title: 'Digital Electronics and Logic Design', provider: 'edX', link: 'https://www.edx.org/', description: 'Learn the principles of digital logic and its application in circuits.' },
+                    { id: 'c-4', type: 'course', title: 'Semiconductor Devices and Fabrication', provider: 'MIT OpenCourseWare', link: 'https://ocw.mit.edu/', description: 'An in-depth look at semiconductor physics and modern fabrication techniques.' },
+                    { id: 'c-5', type: 'course', title: 'Modern Microprocessor Design', provider: 'Stanford Online', link: 'https://online.stanford.edu/', description: 'Explore the architectural design of modern microprocessors.' },
+                ],
+                tools: [
+                    { id: 't-1', type: 'tool', title: 'Cadence Design Systems', category: 'Design Tool', link: 'https://www.cadence.com/', description: 'A leading provider of electronic design automation (EDA) software.' },
+                    { id: 't-2', type: 'tool', title: 'Synopsys', category: 'Design Tool', link: 'https://www.synopsys.com/', description: 'Offers a wide range of EDA tools for IC design, verification, and manufacturing.' },
+                    { id: 't-3', type: 'tool', title: 'LTspice', category: 'Simulator', link: 'https://www.analog.com/en/design-center/design-tools-and-calculators/ltspice-simulator.html', description: 'A high-performance SPICE simulation software for analog circuits.' },
+                    { id: 't-4', type: 'tool', title: 'Verilog HDL', category: 'Language', link: 'https://www.verilog.com/', description: 'A hardware description language used in the design of digital circuits.' },
+                ],
+                concepts: [
+                    { id: 'o-1', type: 'concept', title: 'Introduction to MOSFET', link: '#', description: 'Explains the basic structure and operation of a Metal-Oxide-Semiconductor Field-Effect Transistor.' },
+                    { id: 'o-2', type: 'concept', title: 'The CMOS Inverter', link: '#', description: 'A detailed look at the fundamental building block of digital CMOS circuits.' },
+                    { id: 'o-3', type: 'concept', title: 'VLSI Fabrication Steps', link: '#', description: 'Walks through the essential process steps involved in chip fabrication, including lithography and etching.' },
+                    { id: 'o-4', type: 'concept', title: 'Boolean Algebra and Logic Gates', link: '#', description: 'A foundational concept for digital circuit design.' },
+                ]
+            };
+
+            const sections = {
+                home: document.getElementById('home-section'),
+                courses: document.getElementById('courses-section'),
+                tools: document.getElementById('tools-section'),
+                concepts: document.getElementById('concepts-section'),
+                about: document.getElementById('about-section'),
+                login: document.getElementById('login-section'),
+                register: document.getElementById('register-section'),
+                profile: document.getElementById('profile-section'),
+                results: document.getElementById('results-section')
+            };
+
+            const searchInput = document.getElementById('search-input');
+            const menuToggle = document.getElementById('menu-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const logoutButton = document.getElementById('auth-link-logout');
+
+            let currentUser = null;
+
+            // --- Authentication & Local Storage Simulation ---
+            const getUsers = () => JSON.parse(localStorage.getItem('users')) || {};
+            const saveUsers = (users) => localStorage.setItem('users', JSON.stringify(users));
+            const getBookmarks = (email) => JSON.parse(localStorage.getItem(`bookmarks_${email}`)) || {};
+            const saveBookmarks = (email, bookmarks) => localStorage.setItem(`bookmarks_${email}`, JSON.stringify(bookmarks));
+            const getCurrentUser = () => JSON.parse(localStorage.getItem('currentUser'));
+            const setCurrentUser = (user) => {
+                if (user) {
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                } else {
+                    localStorage.removeItem('currentUser');
+                }
+            };
+
+            const checkAuth = () => {
+                currentUser = getCurrentUser();
+                const loginLink = document.getElementById('auth-link-login');
+                const registerLink = document.getElementById('auth-link-register');
+                const profileLink = document.getElementById('auth-link-profile');
+
+                if (currentUser) {
+                    loginLink.classList.add('hidden');
+                    registerLink.classList.add('hidden');
+                    profileLink.classList.remove('hidden');
+                    logoutButton.classList.remove('hidden');
+                } else {
+                    loginLink.classList.remove('hidden');
+                    registerLink.classList.remove('hidden');
+                    profileLink.classList.add('hidden');
+                    logoutButton.classList.add('hidden');
+                }
+            };
+
+            // --- UI Interaction Functions ---
+            window.showSection = (sectionName) => {
+                for (let key in sections) {
+                    sections[key].classList.add('hidden', 'opacity-0');
+                }
+                sections[sectionName].classList.remove('hidden');
+                setTimeout(() => {
+                    sections[sectionName].classList.remove('opacity-0');
+                }, 10);
+                
+                if (navMenu.classList.contains('flex')) {
+                    navMenu.classList.remove('flex');
+                    navMenu.classList.add('hidden');
+                }
+                searchInput.value = '';
+
+                if (sectionName === 'profile') {
+                    renderProfile();
+                }
+            };
+
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('hidden');
+                navMenu.classList.toggle('flex');
+            });
+
+            // --- Rendering Functions ---
+            const renderCourses = (courses) => {
+                const list = document.getElementById('courses-list');
+                list.innerHTML = '';
+                const userBookmarks = currentUser ? getBookmarks(currentUser.email) : {};
+                courses.forEach(course => {
+                    const isBookmarked = userBookmarks[course.id];
+                    const card = `
+                        <div class="card bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                            <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">${course.title}</h3>
+                            <p class="text-sm text-blue-400 font-medium mb-1">${course.provider}</p>
+                            <p class="text-gray-400 text-base mb-4">${course.description}</p>
+                            <div class="flex items-center justify-between">
+                                <a href="${course.link}" target="_blank" class="text-blue-500 hover:text-blue-400 font-medium transition-colors duration-200">
+                                    View Course &rarr;
+                                </a>
+                                ${currentUser ? `<button class="bookmark-btn text-gray-500 hover:text-yellow-500 transition-colors duration-200 ${isBookmarked ? 'bookmarked' : ''}" data-id="${course.id}" data-type="${course.type}">
+                                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 4h14a2 2 0 012 2v14l-7-3.5L5 20V6a2 2 0 012-2z"></path>
+                                    </svg>
+                                </button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                    list.innerHTML += card;
+                });
+            };
+
+            const renderTools = (tools) => {
+                const list = document.getElementById('tools-list');
+                list.innerHTML = '';
+                const userBookmarks = currentUser ? getBookmarks(currentUser.email) : {};
+                tools.forEach(tool => {
+                    const isBookmarked = userBookmarks[tool.id];
+                    const card = `
+                        <div class="card bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                            <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">${tool.title}</h3>
+                            <p class="text-sm text-green-400 font-medium mb-1">${tool.category}</p>
+                            <p class="text-gray-400 text-base mb-4">${tool.description}</p>
+                            <div class="flex items-center justify-between">
+                                <a href="${tool.link}" target="_blank" class="text-green-500 hover:text-green-400 font-medium transition-colors duration-200">
+                                    Go to Website &rarr;
+                                </a>
+                                ${currentUser ? `<button class="bookmark-btn text-gray-500 hover:text-yellow-500 transition-colors duration-200 ${isBookmarked ? 'bookmarked' : ''}" data-id="${tool.id}" data-type="${tool.type}">
+                                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 4h14a2 2 0 012 2v14l-7-3.5L5 20V6a2 2 0 012-2z"></path>
+                                    </svg>
+                                </button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                    list.innerHTML += card;
+                });
+            };
+
+            const renderConcepts = (concepts) => {
+                const list = document.getElementById('concepts-list');
+                list.innerHTML = '';
+                const userBookmarks = currentUser ? getBookmarks(currentUser.email) : {};
+                concepts.forEach(concept => {
+                    const isBookmarked = userBookmarks[concept.id];
+                    const card = `
+                        <div class="card bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                            <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">${concept.title}</h3>
+                            <p class="text-gray-400 text-base mb-4">${concept.description}</p>
+                            <div class="flex items-center justify-between">
+                                <a href="${concept.link}" class="text-red-500 hover:text-red-400 font-medium transition-colors duration-200">
+                                    Read Article &rarr;
+                                </a>
+                                ${currentUser ? `<button class="bookmark-btn text-gray-500 hover:text-yellow-500 transition-colors duration-200 ${isBookmarked ? 'bookmarked' : ''}" data-id="${concept.id}" data-type="${concept.type}">
+                                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M5 4h14a2 2 0 012 2v14l-7-3.5L5 20V6a2 2 0 012-2z"></path>
+                                    </svg>
+                                </button>` : ''}
+                            </div>
+                        </div>
+                    `;
+                    list.innerHTML += card;
+                });
+            };
+
+            const renderSearchResults = (results) => {
+                const list = document.getElementById('results-list');
+                list.innerHTML = '';
+                if (results.length === 0) {
+                    list.innerHTML = '<p class="text-center text-gray-500 text-xl py-10">No results found.</p>';
+                } else {
+                    const userBookmarks = currentUser ? getBookmarks(currentUser.email) : {};
+                    results.forEach(item => {
+                        const isBookmarked = userBookmarks[item.id];
+                        const isCourse = item.type === 'course';
+                        const isTool = item.type === 'tool';
+                        const link = item.link || '#';
+                        const categoryColor = isCourse ? 'blue-400' : isTool ? 'green-400' : 'red-400';
+                        const card = `
+                            <div class="card bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                                <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">${item.title}</h3>
+                                <p class="text-sm text-${categoryColor} font-medium mb-1">${isCourse ? item.provider : isTool ? item.category : 'Concept'}</p>
+                                <p class="text-gray-400 text-base mb-4">${item.description}</p>
+                                <div class="flex items-center justify-between">
+                                    <a href="${link}" target="_blank" class="text-${categoryColor} hover:text-${categoryColor}-300 font-medium transition-colors duration-200">
+                                        ${isCourse ? 'View Course' : isTool ? 'Go to Website' : 'Read Article'} &rarr;
+                                    </a>
+                                    ${currentUser ? `<button class="bookmark-btn text-gray-500 hover:text-yellow-500 transition-colors duration-200 ${isBookmarked ? 'bookmarked' : ''}" data-id="${item.id}" data-type="${item.type}">
+                                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M5 4h14a2 2 0 012 2v14l-7-3.5L5 20V6a2 2 0 012-2z"></path>
+                                        </svg>
+                                    </button>` : ''}
+                                </div>
+                            </div>
+                        `;
+                        list.innerHTML += card;
+                    });
+                }
+            };
+
+            const renderProfile = () => {
+                if (!currentUser) return;
+
+                const profileEmailEl = document.getElementById('profile-email');
+                const bookmarksListEl = document.getElementById('bookmarks-list');
+                profileEmailEl.textContent = `Welcome, ${currentUser.email}`;
+
+                const userBookmarks = getBookmarks(currentUser.email);
+                const bookmarkedItems = Object.values(userBookmarks);
+                bookmarksListEl.innerHTML = '';
+
+                if (bookmarkedItems.length === 0) {
+                    bookmarksListEl.innerHTML = '<p class="text-gray-500">You have no bookmarks yet. Browse the site and save some resources!</p>';
+                } else {
+                    bookmarkedItems.forEach(item => {
+                        const link = item.link || '#';
+                        const isCourse = item.type === 'course';
+                        const isTool = item.type === 'tool';
+                        const categoryColor = isCourse ? 'blue-400' : isTool ? 'green-400' : 'red-400';
+                        const card = `
+                            <div class="card bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                                <h3 class="text-xl md:text-2xl font-semibold text-white mb-2">${item.title}</h3>
+                                <p class="text-sm text-${categoryColor} font-medium mb-1">${isCourse ? item.provider : isTool ? item.category : 'Concept'}</p>
+                                <p class="text-gray-400 text-base mb-4">${item.description}</p>
+                                <div class="flex items-center justify-between">
+                                    <a href="${link}" target="_blank" class="text-${categoryColor} hover:text-${categoryColor}-300 font-medium transition-colors duration-200">
+                                        ${isCourse ? 'View Course' : isTool ? 'Go to Website' : 'Read Article'} &rarr;
+                                    </a>
+                                    <button class="bookmark-btn bookmarked text-gray-500 hover:text-yellow-500 transition-colors duration-200" data-id="${item.id}" data-type="${item.type}">
+                                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M5 4h14a2 2 0 012 2v14l-7-3.5L5 20V6a2 2 0 012-2z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                        bookmarksListEl.innerHTML += card;
+                    });
+                }
+            };
+
+            // --- Search Functionality ---
+            const performSearch = (query) => {
+                const normalizedQuery = query.toLowerCase();
+                const allItems = [...data.courses, ...data.tools, ...data.concepts];
+
+                const results = allItems.filter(item => {
+                    const titleMatch = item.title.toLowerCase().includes(normalizedQuery);
+                    const descMatch = item.description.toLowerCase().includes(normalizedQuery);
+                    const providerMatch = item.provider ? item.provider.toLowerCase().includes(normalizedQuery) : false;
+                    const categoryMatch = item.category ? item.category.toLowerCase().includes(normalizedQuery) : false;
+                    return titleMatch || descMatch || providerMatch || categoryMatch;
+                });
+
+                renderSearchResults(results);
+                showSection('results');
+            };
+
+            searchInput.addEventListener('input', (event) => {
+                if (event.target.value.trim().length > 0) {
+                    performSearch(event.target.value);
+                } else {
+                    showSection('home');
+                }
+            });
+
+            // --- Event Listeners ---
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                const users = getUsers();
+                const messageEl = document.getElementById('login-message');
+
+                if (users[email] && users[email].password === password) {
+                    setCurrentUser({ email: email });
+                    checkAuth();
+                    showSection('home');
+                } else {
+                    messageEl.textContent = 'Invalid email or password.';
+                }
+            });
+
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const users = getUsers();
+                const messageEl = document.getElementById('register-message');
+
+                if (users[email]) {
+                    messageEl.textContent = 'This email is already registered.';
+                    messageEl.classList.remove('text-green-400');
+                    messageEl.classList.add('text-red-400');
+                } else {
+                    users[email] = { email, password };
+                    saveUsers(users);
+                    messageEl.textContent = 'Registration successful! You can now log in.';
+                    messageEl.classList.remove('text-red-400');
+                    messageEl.classList.add('text-green-400');
+                    registerForm.reset();
+                }
+            });
+
+            logoutButton.addEventListener('click', () => {
+                setCurrentUser(null);
+                checkAuth();
+                showSection('home');
+            });
+            
+            // Bookmark button event listener
+            document.getElementById('content-container').addEventListener('click', (event) => {
+                const button = event.target.closest('.bookmark-btn');
+                if (button && currentUser) {
+                    const id = button.dataset.id;
+                    const type = button.dataset.type;
+                    let item = [...data.courses, ...data.tools, ...data.concepts].find(i => i.id === id);
+
+                    if (item) {
+                        const userBookmarks = getBookmarks(currentUser.email);
+                        if (userBookmarks[id]) {
+                            delete userBookmarks[id];
+                        } else {
+                            userBookmarks[id] = item;
+                        }
+                        saveBookmarks(currentUser.email, userBookmarks);
+                        button.classList.toggle('bookmarked');
+                    }
+                }
+            });
+
+            // Initial setup
+            checkAuth();
+            renderCourses(data.courses);
+            renderTools(data.tools);
+            renderConcepts(data.concepts);
+        });
+    </script>
+</body>
+</html>
